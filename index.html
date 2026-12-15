@@ -998,6 +998,83 @@ are generally required before documents can be used abroad.
         font-size:14px;
     }
 }
+.info-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    margin-top:40px;
+}
+
+.info-card{
+    background:#ffffff;
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    border-top:4px solid #D4AF37;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    transition:all 0.3s ease;
+}
+
+.info-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+.card-icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.info-card h3{
+    color:#071B34;
+    font-size:24px;
+    margin-bottom:18px;
+    line-height:1.4;
+}
+
+.info-card p{
+    color:#555;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.info-card ul{
+    margin-bottom:25px;
+    padding-left:18px;
+}
+
+.info-card ul li{
+    margin-bottom:10px;
+    color:#444;
+}
+
+.card-btn{
+    margin-top:auto;
+    display:inline-block;
+    text-align:center;
+    background:#071B34;
+    color:#ffffff;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s ease;
+}
+
+.card-btn:hover{
+    background:#D4AF37;
+    color:#071B34;
+}
+
+@media(max-width:992px){
+
+    .info-cards{
+        grid-template-columns:1fr;
+    }
+
+}
 
 </style>
 
