@@ -192,12 +192,20 @@ body{
 }
 
 .country-card{
-    background:rgba(255,255,255,.1);
+    background:rgba(255,255,255,.10);
     color:#fff;
     text-align:center;
     padding:18px;
-    border-radius:8px;
+    border-radius:10px;
     font-weight:600;
+    transition:.3s;
+    border:1px solid rgba(255,255,255,.12);
+}
+
+.country-card:hover{
+    background:#D4AF37;
+    color:#071B34;
+    transform:translateY(-4px);
 }
 
 .cta-box{
