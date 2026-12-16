@@ -1,129 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Certificate Apostille Services in India | MEA Apostille Assistance</title>
+
+<meta name="description" content="MEA Apostille Services for Educational, Personal and Commercial Documents. Assistance for Degree Certificate Apostille, Birth Certificate Apostille, Marriage Certificate Apostille, PCC Apostille and Commercial Documents.">
+
 <style>
-.apostille-hero{
-    position:relative;
-    background:linear-gradient(rgba(7,27,52,.88),rgba(7,27,52,.88)),
-    url('https://www.apostille-india.com/images/apostille-india-1.png') center/cover;
-    color:#fff;
-    padding:140px 0 100px;
+
+:root{
+    --primary:#071B34;
+    --secondary:#D4AF37;
+    --light:#f5f7fb;
+    --white:#ffffff;
+    --text:#333333;
 }
 
-.apostille-hero .container{
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--light);
+    color:var(--text);
+    line-height:1.7;
+}
+
+.container{
+    width:90%;
     max-width:1200px;
     margin:auto;
-    width:90%;
 }
 
-.apostille-hero h1{
-    font-size:58px;
-    line-height:1.2;
-    margin-bottom:20px;
+.section{
+    padding:80px 0;
 }
 
-.apostille-hero p{
-    font-size:20px;
-    max-width:850px;
-    margin-bottom:30px;
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    color:var(--primary);
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    max-width:800px;
+    margin:auto;
+    color:#666;
+}
+
+.btn-primary{
+    display:inline-block;
+    background:var(--secondary);
+    color:var(--primary);
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:8px;
+    font-weight:700;
+}
+
+.btn-primary:hover{
+    opacity:.9;
+}
+
+.apostille-hero{
+    position:relative;
+    background:
+    linear-gradient(rgba(7,27,52,.88),rgba(7,27,52,.88)),
+    url('https://www.apostille-india.com/images/apostille-india-1.png')
+    center center/cover no-repeat;
+
+    padding:140px 0 100px;
+    color:#fff;
 }
 
 .hero-badge{
     display:inline-block;
-    background:#D4AF37;
-    color:#071B34;
-    padding:8px 18px;
-    font-weight:700;
+    background:rgba(212,175,55,.15);
+    color:#D4AF37;
+    padding:10px 20px;
     border-radius:30px;
+    border:1px solid rgba(212,175,55,.3);
+    font-weight:600;
     margin-bottom:20px;
 }
 
-.apostille-services{
-    padding:80px 0;
+.apostille-hero h1{
+    font-size:58px;
+    line-height:1.15;
+    margin-bottom:25px;
 }
 
-.apostille-grid{
+.apostille-hero p{
+    font-size:20px;
+    max-width:900px;
+    margin-bottom:35px;
+    color:#e8eef8;
+}
+
+.grid-3{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
     gap:30px;
 }
 
-.apostille-card{
+.grid-4{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    border-radius:16px;
+    padding:35px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.service-icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.document-box{
     background:#fff;
     padding:35px;
     border-radius:16px;
     box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.document-box ul{
+    columns:2;
+}
+
+.document-box li{
+    margin-bottom:10px;
+}
+
+.process-step{
     text-align:center;
-}
-
-.apostille-card h3{
-    color:#071B34;
-    margin-bottom:15px;
-}
-
-.apostille-card p{
-    color:#555;
-}
-
-.apostille-process{
-    background:#f7f8fa;
-    padding:80px 0;
-}
-
-.process-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px;
-}
-
-.step-box{
-    background:#fff;
-    padding:25px;
-    text-align:center;
-    border-radius:12px;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
 }
 
 .step-number{
-    width:50px;
-    height:50px;
-    line-height:50px;
-    margin:auto auto 15px;
+    width:60px;
+    height:60px;
     border-radius:50%;
-    background:#D4AF37;
-    color:#071B34;
+    background:var(--secondary);
+    color:var(--primary);
     font-weight:700;
+    line-height:60px;
+    margin:0 auto 15px;
+    font-size:22px;
+}
+
+.countries-section{
+    background:var(--primary);
+}
+
+.white-title h2{
+    color:#fff;
+}
+
+.country-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.country-card{
+    background:rgba(255,255,255,.1);
+    color:#fff;
+    text-align:center;
+    padding:18px;
+    border-radius:8px;
+    font-weight:600;
 }
 
 .cta-box{
-    text-align:center;
-    background:#071B34;
+    background:var(--primary);
     color:#fff;
+    text-align:center;
     padding:60px 30px;
     border-radius:16px;
 }
 
+.cta-box h2{
+    margin-bottom:15px;
+}
+
+.cta-box p{
+    margin-bottom:25px;
+}
+
 @media(max-width:768px){
 
-.apostille-hero h1{
-    font-size:36px;
+    .apostille-hero{
+        padding:120px 0 80px;
+    }
+
+    .apostille-hero h1{
+        font-size:38px;
+    }
+
+    .apostille-hero p{
+        font-size:18px;
+    }
+
+    .section-title h2{
+        font-size:30px;
+    }
+
+    .document-box ul{
+        columns:1;
+    }
+
 }
 
-.process-grid{
-    grid-template-columns:1fr;
-}
-}
 </style>
+
+</head>
+<body>
 
 <section class="apostille-hero">
 
 <div class="container">
 
 <div class="hero-badge">
-MEA Apostille Services
+MEA Apostille Services for Educational, Personal & Commercial Documents
 </div>
 
 <h1>Certificate Apostille Services in India</h1>
 
 <p>
-MEA Apostille services for Degree Certificates, Birth Certificates, Marriage Certificates, Police Clearance Certificates (PCC) and Commercial Documents for use in Hague Convention countries.
+Obtain Apostille certification for educational certificates, personal documents and commercial documents through the Ministry of External Affairs (MEA). Assistance available for Degree Certificate Apostille, Birth Certificate Apostille, Marriage Certificate Apostille, PCC Apostille and Commercial Documents.
 </p>
 
 <a href="#contact-us" class="btn-primary">
@@ -134,39 +267,53 @@ Get Apostille Assistance
 
 </section>
 
+<section class="section">
 
-<section class="apostille-services">
+<div class="container">
+
+<div class="section-title">
+<h2>What is Apostille?</h2>
+
+<p>
+An Apostille is an official authentication issued for public documents intended for use in Hague Convention member countries. In India, Apostille certification is issued through the Ministry of External Affairs (MEA) after the required authentication process.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
 
 <div class="container">
 
 <div class="section-title">
 <h2>MEA Apostille Services</h2>
+</div>
 
+<div class="grid-3">
+
+<div class="card">
+<div class="service-icon">🎓</div>
+<h3>Educational Certificate Apostille</h3>
 <p>
-Professional assistance for educational, personal and commercial document Apostille requirements.
+Degree Certificates, Diplomas, Mark Sheets, Transcripts, Nursing Certificates and Educational Documents.
 </p>
 </div>
 
-<div class="apostille-grid">
-
-<div class="apostille-card">
-<h3>Educational Documents</h3>
-<p>
-Degree Certificate, Diploma, Mark Sheets, Nursing Certificate, Transcripts and Educational Records.
-</p>
-</div>
-
-<div class="apostille-card">
-<h3>Personal Documents</h3>
+<div class="card">
+<div class="service-icon">📄</div>
+<h3>Personal Document Apostille</h3>
 <p>
 Birth Certificate, Marriage Certificate, PCC, Affidavits and Personal Documents.
 </p>
 </div>
 
-<div class="apostille-card">
-<h3>Commercial Documents</h3>
+<div class="card">
+<div class="service-icon">🏢</div>
+<h3>Commercial Document Apostille</h3>
 <p>
-Power of Attorney, Incorporation Certificate, Export Documents and Business Records.
+Power of Attorney, Incorporation Certificate, Export Documents and Business Documents.
 </p>
 </div>
 
@@ -176,33 +323,63 @@ Power of Attorney, Incorporation Certificate, Export Documents and Business Reco
 
 </section>
 
-
-<section class="apostille-process">
+<section class="section">
 
 <div class="container">
 
 <div class="section-title">
-<h2>Apostille Process</h2>
+<h2>Documents Eligible for Apostille</h2>
 </div>
 
-<div class="process-grid">
+<div class="document-box">
 
-<div class="step-box">
+<ul>
+<li>Degree Certificate</li>
+<li>Diploma Certificate</li>
+<li>Mark Sheets</li>
+<li>Transcripts</li>
+<li>Nursing Certificate</li>
+<li>Birth Certificate</li>
+<li>Marriage Certificate</li>
+<li>Police Clearance Certificate (PCC)</li>
+<li>Affidavits</li>
+<li>Power of Attorney</li>
+<li>Board Resolution</li>
+<li>Certificate of Incorporation</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Apostille Process in India</h2>
+</div>
+
+<div class="grid-4">
+
+<div class="card process-step">
 <div class="step-number">1</div>
-<h3>Document Review</h3>
+<h3>Document Verification</h3>
 </div>
 
-<div class="step-box">
+<div class="card process-step">
 <div class="step-number">2</div>
 <h3>State Authentication</h3>
 </div>
 
-<div class="step-box">
+<div class="card process-step">
 <div class="step-number">3</div>
 <h3>MEA Apostille</h3>
 </div>
 
-<div class="step-box">
+<div class="card process-step">
 <div class="step-number">4</div>
 <h3>Ready for Overseas Use</h3>
 </div>
@@ -213,6 +390,27 @@ Power of Attorney, Incorporation Certificate, Export Documents and Business Reco
 
 </section>
 
+<section class="section countries-section">
+
+<div class="container">
+
+<div class="section-title white-title">
+<h2>Why Choose Apostille India?</h2>
+</div>
+
+<div class="country-grid">
+
+<div class="country-card">Experienced Guidance</div>
+<div class="country-card">Educational Documents</div>
+<div class="country-card">Personal Documents</div>
+<div class="country-card">Commercial Documents</div>
+<div class="country-card">PAN India Assistance</div>
+
+</div>
+
+</div>
+
+</section>
 
 <section class="section">
 
@@ -226,8 +424,6 @@ Power of Attorney, Incorporation Certificate, Export Documents and Business Reco
 Contact Apostille India for Educational, Personal and Commercial Document Apostille Services.
 </p>
 
-<br>
-
 <a href="tel:+919940592202" class="btn-primary">
 Call +91 99405 92202
 </a>
@@ -237,3 +433,6 @@ Call +91 99405 92202
 </div>
 
 </section>
+
+</body>
+</html>
