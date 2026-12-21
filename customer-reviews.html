@@ -583,22 +583,79 @@ footer a {
   </p>
 
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 document.getElementById("currentYear").textContent =
   new Date().getFullYear();
 
+const SUPABASE_URL =
+  "https://qbxrnqlftvsjasonoein.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_xUdET2UM5RxolNB8v2QDhw_YtlDGzKF";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 document.getElementById("customerReviewForm")
-  .addEventListener("submit", function(event) {
+  .addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    document.getElementById("submissionStatus").textContent =
-      "Review submission is not active yet. " +
-      "The secure database and approval system must be connected first.";
+    const status = document.getElementById("submissionStatus");
+    const submitButton = this.querySelector('button[type="submit"]');
+
+    const reviewerName =
+      document.getElementById("customerName").value.trim();
+
+    const rating =
+      Number(document.getElementById("customerRating").value);
+
+    const serviceUsed =
+      document.getElementById("customerService").value;
+
+    const reviewText =
+      document.getElementById("customerReview").value.trim();
+
+    const consent =
+      document.getElementById("reviewConsent").checked;
+
+    status.textContent = "Submitting your review...";
+    submitButton.disabled = true;
+
+    try {
+      const { error } = await supabaseClient.rpc(
+        "submit_customer_review",
+        {
+          p_reviewer_name: reviewerName,
+          p_rating: rating,
+          p_service_used: serviceUsed,
+          p_review_text: reviewText,
+          p_consent: consent
+        }
+      );
+
+      if (error) throw error;
+
+      status.textContent =
+        "Thank you! Your review has been submitted for moderation. It will not be published until approved.";
+
+      this.reset();
+
+    } catch (error) {
+      console.error("Review submission error:", error);
+
+      status.textContent =
+        "Sorry, your review could not be submitted. Please try again later.";
+
+    } finally {
+      submitButton.disabled = false;
+    }
 
   });
 </script>
-
 </body>
 </html>
