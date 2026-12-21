@@ -332,4 +332,273 @@ footer a {
     </p>
 
     <a class="button" href="#write-review">
-      ⭐ Write
+      ⭐ Write Your Review
+    </a>
+
+  </div>
+</div>
+
+<!-- CUSTOMER REVIEWS -->
+
+<section class="reviews-section" id="customer-reviews">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>What Our Customers Say</h2>
+
+      <p>
+        We value honest feedback from customers
+        who have used our document attestation services.
+      </p>
+
+    </div>
+
+    <div class="reviews-grid" id="reviews-list">
+
+      <div class="review-card">
+
+        <div class="stars">★★★★★</div>
+
+        <p class="review-text">
+          Approved customer reviews will appear here
+          once the review database is connected.
+        </p>
+
+        <div class="reviewer">
+          Customer Testimonials
+        </div>
+
+        <div class="review-service">
+          Apostille India, Chennai
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WRITE REVIEW -->
+
+<section class="form-section" id="write-review">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Share Your Experience</h2>
+
+      <p>
+        Have you used our services?
+        We welcome your honest feedback and suggestions.
+      </p>
+
+    </div>
+
+    <div class="review-form">
+
+      <form id="customerReviewForm">
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label for="customerName">
+              Your Name *
+            </label>
+
+            <input
+              type="text"
+              id="customerName"
+              name="customerName"
+              placeholder="Enter your name"
+              minlength="2"
+              maxlength="70"
+              required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="customerRating">
+              Your Rating *
+            </label>
+
+            <select id="customerRating" name="customerRating" required>
+
+              <option value="">
+                Select Rating
+              </option>
+
+              <option value="5">
+                ★★★★★ Excellent
+              </option>
+
+              <option value="4">
+                ★★★★ Very Good
+              </option>
+
+              <option value="3">
+                ★★★ Good
+              </option>
+
+              <option value="2">
+                ★★ Fair
+              </option>
+
+              <option value="1">
+                ★ Poor
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="customerService">
+            Service Used *
+          </label>
+
+          <select id="customerService" name="customerService" required>
+
+            <option value="">
+              Select Service
+            </option>
+
+            <option value="Certificate Apostille">
+              Certificate Apostille
+            </option>
+
+            <option value="MEA Authentication">
+              MEA Authentication
+            </option>
+
+            <option value="Embassy Attestation">
+              Embassy Attestation
+            </option>
+
+            <option value="UAE MOFA Attestation">
+              UAE MOFA Attestation
+            </option>
+
+            <option value="Degree Certificate Attestation">
+              Degree Certificate Attestation
+            </option>
+
+            <option value="Birth Certificate Attestation">
+              Birth Certificate Attestation
+            </option>
+
+            <option value="Marriage Certificate Attestation">
+              Marriage Certificate Attestation
+            </option>
+
+            <option value="Other Document Service">
+              Other Document Service
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="customerReview">
+            Your Review *
+          </label>
+
+          <textarea
+            id="customerReview"
+            name="customerReview"
+            placeholder="Please share your experience with our service..."
+            minlength="15"
+            maxlength="1200"
+            required></textarea>
+
+        </div>
+
+        <div class="form-group check-row">
+
+          <input
+            type="checkbox"
+            id="reviewConsent"
+            required>
+
+          <label for="reviewConsent">
+            I confirm that this review reflects my genuine
+            experience. I agree that my name, rating,
+            service and review may be published on
+            this website after moderation.
+          </label>
+
+        </div>
+
+        <button class="submit-btn" type="submit">
+          Submit Review
+        </button>
+
+      </form>
+
+      <div class="status" id="submissionStatus" role="status" aria-live="polite">
+        Review submission will be activated after the secure
+        database and approval system are connected.
+      </div>
+
+      <div class="notice">
+
+        <strong>Important Notice</strong><br>
+
+        Customer reviews are checked before publication
+        to protect against spam and personal information
+        disclosure. Genuine constructive feedback is welcome.
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>
+    © <span id="currentYear"></span> Apostille India.
+    All Rights Reserved.
+  </p>
+
+  <p>
+    <a href="/">Home</a> |
+    <a href="/contact.html">Contact</a> |
+    <a href="/customer-reviews.html">Customer Reviews</a>
+  </p>
+
+</footer>
+
+<script>
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+document.getElementById("customerReviewForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("submissionStatus").textContent =
+      "Review submission is not active yet. " +
+      "The secure database and approval system must be connected first.";
+
+  });
+</script>
+
+</body>
+</html>
