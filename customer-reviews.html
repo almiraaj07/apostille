@@ -911,7 +911,7 @@ async function loadCustomerReviews() {
 
     const { data, error } = await supabaseClient
       .from("customer_reviews")
-      .select("reviewer_name,review_text,rating,service_used")
+      .select("reviewer_name,review_text,rating,service_used,created_at")
       .eq("approval_status", "approved")
       .eq("published", true)
       .order("created_at", { ascending: false })
