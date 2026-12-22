@@ -600,13 +600,97 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+/* LOAD APPROVED CUSTOMER REVIEWS */
+
+async function loadCustomerReviews() {
+
+  const container = document.getElementById("reviews-list");
+
+  try {
+
+    const { data, error } = await supabaseClient
+      .from("customer_reviews")
+      .select("reviewer_name,review_text,rating,service_used")
+      .eq("approval_status", "approved")
+      .eq("published", true)
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if (error) throw error;
+
+    container.innerHTML = "";
+
+    if (!data || data.length === 0) {
+
+      const message = document.createElement("p");
+      message.textContent =
+        "Approved customer reviews will appear here soon.";
+
+      container.appendChild(message);
+      return;
+    }
+
+    data.forEach(review => {
+
+      const card = document.createElement("div");
+      card.className = "review-card";
+
+      const stars = document.createElement("div");
+      stars.className = "stars";
+
+      const rating = Math.max(
+        1,
+        Math.min(5, Number(review.rating) || 1)
+      );
+
+      stars.textContent = "★".repeat(rating);
+
+      const text = document.createElement("p");
+      text.className = "review-text";
+      text.textContent = review.review_text || "";
+
+      const name = document.createElement("div");
+      name.className = "reviewer";
+      name.textContent = review.reviewer_name || "Customer";
+
+      const service = document.createElement("div");
+      service.className = "review-service";
+      service.textContent = review.service_used || "";
+
+      card.appendChild(stars);
+      card.appendChild(text);
+      card.appendChild(name);
+      card.appendChild(service);
+
+      container.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error("Review loading error:", error);
+
+    container.textContent =
+      "Customer reviews are temporarily unavailable.";
+
+  }
+
+}
+
+/* CUSTOMER REVIEW SUBMISSION */
+
 document.getElementById("customerReviewForm")
   .addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const status = document.getElementById("submissionStatus");
-    const submitButton = this.querySelector('button[type="submit"]');
+    const form = this;
+
+    const status =
+      document.getElementById("submissionStatus");
+
+    const submitButton =
+      form.querySelector('button[type="submit"]');
 
     const reviewerName =
       document.getElementById("customerName").value.trim();
@@ -623,39 +707,72 @@ document.getElementById("customerReviewForm")
     const consent =
       document.getElementById("reviewConsent").checked;
 
-    status.textContent = "Submitting your review...";
+    if (
+      reviewerName.length < 2 ||
+      reviewerName.length > 70 ||
+      !Number.isInteger(rating) ||
+      rating < 1 ||
+      rating > 5 ||
+      !serviceUsed ||
+      reviewText.length < 20 ||
+      reviewText.length > 1200 ||
+      !consent
+    ) {
+
+      status.textContent =
+        "Please complete all required fields correctly.";
+
+      return;
+    }
+
     submitButton.disabled = true;
 
+    status.textContent =
+      "Submitting your review...";
+
     try {
-      const { error } = await supabaseClient.rpc(
-        "submit_customer_review",
-        {
-          p_reviewer_name: reviewerName,
-          p_rating: rating,
-          p_service_used: serviceUsed,
-          p_review_text: reviewText,
-          p_consent: consent
-        }
-      );
+
+      const { error } = await supabaseClient
+        .from("customer_reviews")
+        .insert({
+          reviewer_name: reviewerName,
+          rating: rating,
+          service_used: serviceUsed,
+          review_text: reviewText,
+          approval_status: "pending",
+          spam_status: "pending",
+          published: false,
+          approved_at: null
+        });
 
       if (error) throw error;
 
       status.textContent =
-        "Thank you! Your review has been submitted for moderation. It will not be published until approved.";
+        "Thank you! Your review has been submitted successfully and is awaiting moderation.";
 
-      this.reset();
+      form.reset();
 
     } catch (error) {
-      console.error("Review submission error:", error);
+
+      console.error("Submission error:", error);
 
       status.textContent =
         "Sorry, your review could not be submitted. Please try again later.";
 
     } finally {
+
       submitButton.disabled = false;
+
     }
 
   });
+
+/* INITIALIZE */
+
+loadCustomerReviews();
+
 </script>
+
+
 </body>
 </html>
