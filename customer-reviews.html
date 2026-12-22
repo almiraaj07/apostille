@@ -962,6 +962,27 @@ async function loadCustomerReviews() {
       card.appendChild(text);
       card.appendChild(name);
       card.appendChild(service);
+      /* DISPLAY CUSTOMER REVIEW DATE */
+if (review.created_at) {
+  const reviewDate = new Date(review.created_at);
+
+  if (!Number.isNaN(reviewDate.getTime())) {
+    const dateElement = document.createElement("div");
+    dateElement.className = "review-date";
+
+    dateElement.textContent = reviewDate.toLocaleDateString(
+      "en-IN",
+      {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Kolkata"
+      }
+    );
+
+    card.appendChild(dateElement);
+  }
+}
 
       container.appendChild(card);
 
